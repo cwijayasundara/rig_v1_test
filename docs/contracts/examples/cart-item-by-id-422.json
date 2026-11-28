@@ -1,0 +1,25 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/cart/items/1.0"
+  },
+  "response": {
+    "status": 422,
+    "body": {
+      "detail": [
+        {
+          "type": "string_pattern_mismatch",
+          "loc": [
+            "path",
+            "item_id"
+          ],
+          "msg": "String should match pattern '^-?[0-9]+$'",
+          "input": "1.0",
+          "ctx": {
+            "pattern": "^-?[0-9]+$"
+          }
+        }
+      ]
+    }
+  }
+}

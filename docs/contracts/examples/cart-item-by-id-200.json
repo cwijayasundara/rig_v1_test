@@ -1,0 +1,15 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/cart/items/1"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "id": 1,
+      "name": "Coffee beans",
+      "quantity": 2,
+      "price_cents": 850
+    }
+  }
+}
