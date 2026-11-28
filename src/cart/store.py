@@ -22,3 +22,9 @@ class CartStore:
             item = Item(len(self._items) + 1, name, quantity, price_cents)
             self._items.append(item)
         return item
+
+    def get(self, item_id: int) -> Item | None:
+        """The item with this id, if any; needs no lock, as items never change."""
+        if 1 <= item_id <= len(self._items):
+            return self._items[item_id - 1]
+        return None

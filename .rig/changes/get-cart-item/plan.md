@@ -15,11 +15,11 @@ Parts and limits: the intent's `## Design` rows (the lock excepted, see Decision
 - main: `GET /cart/items/{item_id}` with `item_id: Annotated[str, Path(pattern=r"^-?[0-9]+$")]`, returning `ItemOut`; 404 is `HTTPException(404, "Item not found")`. A value starting "-" is not found; otherwise strip leading zeros and convert only when short enough to be an id.
 
 ## Phases
-- [ ] Phase 1: read an item back (B1, B2, B3, B6)
+- [x] Phase 1: read an item back (B1, B2, B3, B6)
   - Write failing tests and see them fail; add `CartStore.get` and the route; `make test lint types` green.
-- [ ] Phase 2: every spelling of an id (B7, B8, B9, B10, B11)
+- [x] Phase 2: every spelling of an id (B7, B8, B9, B10, B11)
   - Write failing tests; add the path pattern and the id mapping; green.
-- [ ] Phase 3: reads during adds, and the real server (B5)
+- [x] Phase 3: reads during adds, and the real server (B5)
   - Write the concurrent tests; run S1 and S2 with `curl` against `make run`.
 
 ## Tests
@@ -49,6 +49,7 @@ none
 - `$` in a pattern may accept a trailing newline: the `1%0A` case settles it.
 
 ## Decisions
+- One implementation commit: the commit hook runs the whole suite, and later phases' frozen tests are red until built.
 - The cart-item-by-id contract and examples were added at chart and are frozen.
 - No lock in `CartStore.get`, unlike the chart's task: no test could prove one (chart review, deferred).
 - Added from the chart review: the 422 type and loc assertions, and the `curl` run.
