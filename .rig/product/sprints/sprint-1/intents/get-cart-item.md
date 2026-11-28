@@ -5,7 +5,7 @@ depends: []
 estimate_days: 1
 kind: boundary
 owner:
-status: draft
+status: approved
 scope: [src/cart/main.py, src/cart/store.py, tests/test_get_cart_item.py]
 touches: []
 ---

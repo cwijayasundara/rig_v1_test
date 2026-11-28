@@ -1,6 +1,6 @@
 ---
 sprint: 1
-status: proposed
+status: accepted
 ---
 # ADR-0002: Wire format of reading an item by id
 
