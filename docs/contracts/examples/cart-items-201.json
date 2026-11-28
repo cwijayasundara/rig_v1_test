@@ -1,0 +1,23 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/cart/items",
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "name": "Coffee beans",
+      "quantity": 2,
+      "price_cents": 850
+    }
+  },
+  "response": {
+    "status": 201,
+    "body": {
+      "id": 1,
+      "name": "Coffee beans",
+      "quantity": 2,
+      "price_cents": 850
+    }
+  }
+}

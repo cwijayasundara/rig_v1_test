@@ -1,0 +1,33 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/cart/items",
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "name": "Coffee beans",
+      "quantity": 0,
+      "price_cents": 850
+    }
+  },
+  "response": {
+    "status": 422,
+    "body": {
+      "detail": [
+        {
+          "type": "greater_than_equal",
+          "loc": [
+            "body",
+            "quantity"
+          ],
+          "msg": "Input should be greater than or equal to 1",
+          "input": 0,
+          "ctx": {
+            "ge": 1
+          }
+        }
+      ]
+    }
+  }
+}

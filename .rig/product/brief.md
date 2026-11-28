@@ -1,35 +1,44 @@
 # Product brief
 
-<!-- rig reads this file as .rig/product/brief.md. In a charted repo the architect fills it: Architecture points to architecture.md, and Behaviours, Failure behaviour and Tests required say "see the intents" (B-numbers are per intent). With no chart, write them here: number each behaviour (B-numbers); every one needs a test whose name or comment says its number. -->
-
 ## Context and intent
 
-<!-- Who this is for, the problem, and what success looks like. -->
+A developer (curl, a script or a future front end) needs a small HTTP API that holds one shopping cart.
+Sprint 0 adds an item. Success: every PRD criterion passes under `pytest` and the scenario works by hand with `curl`.
 
 ## Non-goals
 
-<!-- Phrase each as a prohibition, for example: "Do not add operations not listed under Interfaces." -->
+- Do not read items back in sprint 0 (get by id is sprint 1).
+- Do not list all items.
+- Do not update or delete items.
+- Do not add users, authentication or multiple carts.
+- Do not add a product catalogue, stock checks, totals, checkout or payment.
+- Do not add database or file persistence.
 
 ## Architecture
 
-<!-- Charted: point to architecture.md, do not retype it. No chart: the parts, where they run, and which way dependencies point, then a table: | Part | Responsibility | Must not |. -->
+See [architecture.md](architecture.md).
 
 ## Constraints
 
-<!-- Language, runtime, data, security and performance limits. -->
+- Python 3.12, FastAPI, uvicorn; pytest and TestClient (httpx) for tests.
+- The cart is held in memory and is empty at every start. Runs locally; no deployment, external services or environment variables.
+- Each test starts with an empty cart and ids starting at 1.
+- Money is integer cents; never use floats for money.
+- Ask first before adding a runtime dependency beyond FastAPI and uvicorn. Run the tests before every commit.
+- NFR-1: the automated tests pass with 0 failing tests.
 
 ## Interfaces
 
-<!-- Each public surface and its contract file, for example api/openapi.yaml with examples. -->
+- `POST /cart/items`: `docs/contracts/cart-items.yaml`, examples in `docs/contracts/examples/`.
 
 ## Behaviours
 
-<!-- Charted: see the intents. No chart: - B<n>: one observable behaviour, stated from outside the system -->
+see the intents
 
 ### Failure behaviour
 
-<!-- Charted: see the intents. No chart: resiliency rules, each a B-number with exact statuses and numbers: deferred work, throttling, invalid downstream responses, and the timeout default. -->
+see the intents
 
 ## Tests required
 
-<!-- Charted: see the intents. No chart: per behaviour, the level (unit, contract, end-to-end) and the file that will hold it. -->
+see the intents
