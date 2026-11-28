@@ -3,8 +3,13 @@ from typing import Annotated
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field
 
 
+def _reject_unpaired_surrogates(value: str) -> None:
+    """Raise a ValueError for text that UTF-8, and so a response, cannot carry."""
+    value.encode()
+
+
 def _trimmed_name(value: str) -> str:
-    value.encode()  # an unpaired surrogate raises here, as a validation error
+    _reject_unpaired_surrogates(value)
     name = value.strip()
     if not name:
         raise ValueError("name must not be empty or only whitespace")

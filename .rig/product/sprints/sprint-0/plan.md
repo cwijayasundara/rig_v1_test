@@ -4,18 +4,18 @@
 
 1 intents, 1 engineer-day(s), 1 wave(s). Chart: approved. Intents in the same wave can be built in parallel.
 
-Tasks and the suggested lanes per engineer: [implementation-plan.md](implementation-plan.md). Unassigned: add-cart-item (set `owner:` in each intent).
+Tasks and the suggested lanes per engineer: [implementation-plan.md](implementation-plan.md). Every open intent has an owner.
 
 ## Waves
 
 | Wave | Intent | Depends on | Days | Owner | Status |
 |---|---|---|---|---|---|
-| 1 | add-cart-item | - | 1 | - | ready |
+| 1 | add-cart-item | - | 1 | - | done |
 
 ## Graph (text)
 
 ```text
-add-cart-item ○ ready
+add-cart-item ✔ done
 ```
 
 Key: ✔ done, ▶ active, ○ ready, ✖ blocked. An arrow-free tree: each intent sits under its latest dependency.
@@ -24,7 +24,7 @@ Key: ✔ done, ▶ active, ○ ready, ✖ blocked. An arrow-free tree: each inte
 
 ```mermaid
 graph LR
-  n_add_cart_item["add-cart-item"]:::ready
+  n_add_cart_item["add-cart-item"]:::done
   classDef done fill:#d4edda,stroke:#2e7d32
   classDef active fill:#fff3cd,stroke:#b8860b
   classDef ready fill:#cce5ff,stroke:#1565c0
@@ -33,4 +33,4 @@ graph LR
 
 ## Next up
 
-- `/rig:start add-cart-item`
+- nothing can start now (everything is done, in progress or blocked)
