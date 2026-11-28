@@ -1,0 +1,20 @@
+[
+  {
+    "rule": "C3",
+    "claim": "plan lists src/cart/store.py",
+    "status": "ok",
+    "detail": "src/cart/store.py changed"
+  },
+  {
+    "rule": "C3",
+    "claim": "plan lists src/cart/main.py",
+    "status": "ok",
+    "detail": "src/cart/main.py changed"
+  },
+  {
+    "rule": "C3",
+    "claim": "plan lists tests/test_get_cart_item.py",
+    "status": "ok",
+    "detail": "tests/test_get_cart_item.py changed"
+  }
+]
