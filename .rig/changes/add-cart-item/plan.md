@@ -19,11 +19,11 @@ Parts and their limits: the intent's `## Design` rows. HTTP shape: docs/contract
 - conftest: fixture `client() -> TestClient` on a new `create_app()`.
 
 ## Phases
-- [ ] Phase 1: add a valid item end to end (B1, B2, B3, B5, B6)
+- [x] Phase 1: add a valid item end to end (B1, B2, B3, B5, B6)
   - Write the tests and `client` fixture; see them fail; implement with plain `str`/`int` fields and no validation; `make test lint types` green; commit.
-- [ ] Phase 2: reject bad fields (B10, B4, B7, B8, B9)
+- [x] Phase 2: reject bad fields (B10, B4, B7, B8, B9)
   - Write the B10 test first (name `""`, quantity 0, price_cents -1, then a valid add gets id 1) and see it fail; then B4/B7 tests and the name type; then B8/B9 tests and the integer types; green; commit.
-- [ ] Phase 3: hostile bodies and simultaneous adds (B11, B12)
+- [x] Phase 3: hostile bodies and simultaneous adds (B11, B12)
   - Write the raw-body and concurrency tests; see B11 fail; add the 422 handler and the lock; green; try S1 with `curl` against `make run`; commit.
 
 ## Tests
@@ -54,6 +54,7 @@ none
 - Not specified and not tested: a body that is not UTF-8, a very large integer, a very long name. None may answer 500.
 
 ## Decisions
+- One implementation commit instead of one per phase: the commit hook runs the whole suite, and the frozen tests of later phases are red until they are built.
 - Kept the chart's files, interfaces and task order; its tasks are grouped into three phases.
 - The cart contract and examples were added at chart and are frozen.
 - The existing smoke test keeps its expectation unchanged.
