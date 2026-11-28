@@ -1,6 +1,8 @@
 import json
 import random
+import threading
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import suppress
 
 import pytest
 from fastapi.testclient import TestClient
@@ -255,3 +257,26 @@ def test_b12_50_concurrent_posts_get_ids_1_to_50(client: TestClient) -> None:
 
     assert [r.status_code for r in responses] == [201] * 50
     assert sorted(r.json()["id"] for r in responses) == list(range(1, 51))
+
+
+def test_b12_two_overlapping_adds_get_ids_1_and_2(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    real_item = store.Item
+    # Both callers meet here, id already chosen, if add lets them overlap. If add
+    # serialises them, the first waits alone until the barrier breaks.
+    barrier = threading.Barrier(2, timeout=1.0)
+
+    def meeting_item(id: int, name: str, quantity: int, price_cents: int) -> store.Item:
+        with suppress(threading.BrokenBarrierError):
+            barrier.wait()
+        return real_item(id, name, quantity, price_cents)
+
+    monkeypatch.setattr(store, "Item", meeting_item)
+    cart = store.CartStore()
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        futures = [pool.submit(cart.add, "Tea", 1, 300) for _ in range(2)]
+        items = [future.result() for future in futures]
+
+    assert sorted(item.id for item in items) == [1, 2]
