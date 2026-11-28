@@ -3,7 +3,7 @@
 ## Context and intent
 
 A developer (curl, a script or a future front end) needs a small HTTP API that holds one shopping cart.
-Sprint 0 adds an item. Success: every PRD criterion passes under `pytest` and the scenario works by hand with `curl`.
+Sprint 0 adds an item; sprint 1 reads one back by id. Success: every PRD criterion passes under `pytest` and the scenario works by hand with `curl`.
 
 ## Non-goals
 
@@ -26,10 +26,13 @@ See [architecture.md](architecture.md).
 - Money is integer cents; never use floats for money.
 - Ask first before adding a runtime dependency beyond FastAPI and uvicorn. Run the tests before every commit.
 - NFR-1: the automated tests pass with 0 failing tests.
+- NFR-2 (sprint 1): 0 failing sprint 0 tests.
+- Never change the behaviour of the add endpoint; ask before changing any existing response shape.
 
 ## Interfaces
 
 - `POST /cart/items`: `docs/contracts/cart-items.yaml`, examples in `docs/contracts/examples/`.
+- `GET /cart/items/{item_id}` (sprint 1): `docs/contracts/cart-item-by-id.yaml`, examples beside it.
 
 ## Behaviours
 

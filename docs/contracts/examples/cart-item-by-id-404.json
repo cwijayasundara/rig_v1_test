@@ -1,0 +1,12 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/cart/items/999"
+  },
+  "response": {
+    "status": 404,
+    "body": {
+      "detail": "Item not found"
+    }
+  }
+}

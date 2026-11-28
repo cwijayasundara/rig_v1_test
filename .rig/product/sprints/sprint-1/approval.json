@@ -1,0 +1,68 @@
+{
+  "by": "cwijayasundaragmail.com",
+  "at": "2026-11-28T16:54:24.744Z",
+  "digest": "cce250bd454bec4c",
+  "files": [
+    {
+      "path": ".rig/product/adr/0001-add-item-wire-format.md",
+      "sha": "982e0aff4d5ec03f"
+    },
+    {
+      "path": ".rig/product/adr/0002-get-item-wire-format.md",
+      "sha": "e6c37d6abdbcc8a1"
+    },
+    {
+      "path": ".rig/product/architecture.md",
+      "sha": "221d67b085963c62"
+    },
+    {
+      "path": ".rig/product/sprints/sprint-1/approval.md",
+      "sha": "da1b58060e4785a9"
+    },
+    {
+      "path": ".rig/product/sprints/sprint-1/coverage.md",
+      "sha": "323b4f64447dd35e"
+    },
+    {
+      "path": ".rig/product/sprints/sprint-1/implementation-plan.md",
+      "sha": "e41a64130ce6d955"
+    },
+    {
+      "path": ".rig/product/sprints/sprint-1/intents/get-cart-item.md",
+      "sha": "531969eb46146c6c"
+    },
+    {
+      "path": ".rig/product/sprints/sprint-1/prd.md",
+      "sha": "c7d14c1a501a15a3"
+    },
+    {
+      "path": ".rig/product/sprints/sprint-1/requirements.md",
+      "sha": "f80357f418761447"
+    },
+    {
+      "path": ".rig/product/sprints/sprint-1/source.md",
+      "sha": "25bb41192c2d16b2"
+    },
+    {
+      "path": ".rig/product/sprints/sprint-1/testplan/cases.md",
+      "sha": "3b863fe6b02ea417"
+    },
+    {
+      "path": "docs/contracts/cart-item-by-id.yaml",
+      "sha": "1b3c15ca1868bb01"
+    },
+    {
+      "path": "docs/contracts/examples/cart-item-by-id-200.json",
+      "sha": "6aef46998ad92fcf"
+    },
+    {
+      "path": "docs/contracts/examples/cart-item-by-id-404.json",
+      "sha": "a4149dfeef8d7de9"
+    },
+    {
+      "path": "docs/contracts/examples/cart-item-by-id-422.json",
+      "sha": "821dfd298162efdd"
+    }
+  ],
+  "answers": []
+}

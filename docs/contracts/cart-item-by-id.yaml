@@ -1,0 +1,44 @@
+openapi: 3.1.0
+info:
+  title: Simple Shopping Cart API
+  version: 0.1.0
+paths:
+  /cart/items/{item_id}:
+    get:
+      summary: Get one item of the cart by id
+      parameters:
+        - name: item_id
+          in: path
+          required: true
+          description: ASCII digits with an optional leading "-". Leading zeros are ignored (proposed at chart).
+          schema:
+            type: string
+            pattern: "^-?[0-9]+$"
+      responses:
+        "200":
+          description: The item, with the same body the add returned.
+          content:
+            application/json:
+              schema:
+                $ref: "cart-items.yaml#/components/schemas/Item"
+        "404":
+          description: An integer id that is not in the cart, including zero, negative and very long ids (proposed at chart).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotFound"
+        "422":
+          description: item_id is not an integer. FastAPI's default response body.
+          content:
+            application/json:
+              schema:
+                $ref: "cart-items.yaml#/components/schemas/ValidationError"
+components:
+  schemas:
+    NotFound:
+      type: object
+      additionalProperties: false
+      required: [detail]
+      properties:
+        detail:
+          const: Item not found

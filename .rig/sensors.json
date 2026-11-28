@@ -20,7 +20,11 @@
     "files": [
       "docs/contracts/cart-items.yaml",
       "docs/contracts/examples/cart-items-201.json",
-      "docs/contracts/examples/cart-items-422.json"
+      "docs/contracts/examples/cart-items-422.json",
+      "docs/contracts/cart-item-by-id.yaml",
+      "docs/contracts/examples/cart-item-by-id-200.json",
+      "docs/contracts/examples/cart-item-by-id-404.json",
+      "docs/contracts/examples/cart-item-by-id-422.json"
     ]
   },
   "holdout": "uv run pytest -q $(grep -qs '\\[tool\\.pytest' pyproject.toml && echo '-c pyproject.toml') {file}",
