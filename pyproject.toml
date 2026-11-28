@@ -1,0 +1,37 @@
+[project]
+name = "simple-cart-api"
+version = "0.1.0"
+description = "A small HTTP API that holds one shopping cart"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+]
+
+[dependency-groups]
+dev = [
+    "httpx",
+    "import-linter",
+    "mutmut<3",
+    "mypy",
+    "pip-audit",
+    "pytest",
+    "ruff",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+extend-exclude = [".rig", ".claude"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.mypy]
+mypy_path = "src"
+explicit_package_bases = true
+strict = true
+exclude = ["^\\.(rig|claude)/", "^\\.venv/"]
