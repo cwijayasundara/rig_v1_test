@@ -1,0 +1,69 @@
+openapi: 3.1.0
+info:
+  title: Simple Shopping Cart API
+  version: 0.1.0
+paths:
+  /cart/items:
+    post:
+      summary: Add an item to the cart
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NewItem"
+      responses:
+        "201":
+          description: The stored item with its server-assigned id.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Item"
+        "422":
+          description: Invalid body; nothing is stored. FastAPI's default response body.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationError"
+components:
+  schemas:
+    NewItem:
+      type: object
+      description: Unknown fields, including id, are ignored.
+      required: [name, quantity, price_cents]
+      properties:
+        name:
+          type: string
+          description: Leading and trailing whitespace is removed; must not be empty after that. A name holding an unpaired surrogate escape is answered 422 (proposed at chart).
+        quantity:
+          type: integer
+          minimum: 1
+        price_cents:
+          type: integer
+          minimum: 0
+    Item:
+      type: object
+      additionalProperties: false
+      required: [id, name, quantity, price_cents]
+      properties:
+        id:
+          type: integer
+          minimum: 1
+          description: Starts at 1 and increases by 1 for each stored item.
+        name:
+          type: string
+          minLength: 1
+        quantity:
+          type: integer
+          minimum: 1
+        price_cents:
+          type: integer
+          minimum: 0
+    ValidationError:
+      type: object
+      required: [detail]
+      properties:
+        detail:
+          type: array
+          items:
+            type: object
