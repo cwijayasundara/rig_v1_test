@@ -15,9 +15,13 @@
   },
   "contracts": {
     "covers": [],
-    "files": [],
-    "validate": "",
-    "run": ""
+    "validate": "S=\"${RIG_SDLC:-.rig/bin/sdlc.ts}\"; node --disable-warning=ExperimentalWarning \"$S\" contracts-check",
+    "run": "",
+    "files": [
+      "docs/contracts/cart-items.yaml",
+      "docs/contracts/examples/cart-items-201.json",
+      "docs/contracts/examples/cart-items-422.json"
+    ]
   },
   "holdout": "uv run pytest -q $(grep -qs '\\[tool\\.pytest' pyproject.toml && echo '-c pyproject.toml') {file}",
   "sensors": [

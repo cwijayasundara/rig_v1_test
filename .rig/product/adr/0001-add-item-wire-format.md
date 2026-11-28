@@ -1,6 +1,6 @@
 ---
 sprint: 0
-status: proposed
+status: accepted
 ---
 # ADR-0001: Wire format of an added item
 
